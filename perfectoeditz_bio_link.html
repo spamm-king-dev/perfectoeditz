@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PerfectoEditz | Neon Glass</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 20% 20%, #0a0a1f, #000000 90%);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .glass-card {
+      position: relative;
+      text-align: center;
+      padding: 80px 60px;
+      border-radius: 35px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(30px) saturate(200%);
+      -webkit-backdrop-filter: blur(30px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 80px rgba(0, 255, 255, 0.15), inset 0 0 40px rgba(184, 107, 255, 0.2);
+      animation: fadeIn 1.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .logo {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 35px auto;
+      border-radius: 50%;
+      position: relative;
+      background: linear-gradient(135deg, rgba(0,234,255,0.5), rgba(184,107,255,0.5));
+      box-shadow: 0 0 40px rgba(0, 234, 255, 0.6), 0 0 60px rgba(184, 107, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #00eaff, #b86bff, #ff00c8);
+      filter: blur(20px);
+      opacity: 0.6;
+      z-index: 0;
+      animation: glowRotate 8s linear infinite;
+    }
+
+    @keyframes glowRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .logo span {
+      font-size: 3.5rem;
+      font-weight: 700;
+      z-index: 1;
+      color: #fff;
+      text-shadow: 0 0 25px #00eaff, 0 0 50px #b86bff;
+    }
+
+    h1 {
+      font-size: 3rem;
+      background: linear-gradient(90deg, #00eaff, #b86bff, #ff00c8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+      text-shadow: 0 0 40px rgba(0,234,255,0.5);
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      color: #dcdcdc;
+      margin-bottom: 55px;
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .button {
+      width: 270px;
+      padding: 16px 0;
+      border-radius: 60px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 20px rgba(0, 234, 255, 0.2);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #00eaff, #b86bff, #ff00c8);
+      transition: 0.5s;
+      z-index: 0;
+    }
+
+    .button:hover::before {
+      left: 0;
+    }
+
+    .button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(0,234,255,0.5);
+    }
+
+    .button span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .coming-soon {
+      margin-top: 55px;
+      font-size: 1rem;
+      color: #aaa;
+      opacity: 0.9;
+    }
+
+    .neon-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      animation: float 10s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-40px); }
+    }
+
+    .orb1 { top: 5%; left: 10%; width: 300px; height: 300px; background: #00eaff55; }
+    .orb2 { bottom: 10%; right: 10%; width: 350px; height: 350px; background: #b86bff55; animation-delay: 3s; }
+    .orb3 { bottom: 30%; left: 50%; width: 200px; height: 200px; background: #ff00c855; animation-delay: 6s; }
+  </style>
+</head>
+<body>
+  <div class="neon-orb orb1"></div>
+  <div class="neon-orb orb2"></div>
+  <div class="neon-orb orb3"></div>
+  <div class="glass-card">
+    <div class="logo"><span>PE</span></div>
+    <h1>PerfectoEditz</h1>
+    <p class="tagline">🎬 Viral Reels. Perfect Edits.</p>
+    <div class="button-group">
+      <a href="https://instagram.com/perfectoeditz" target="_blank" class="button"><span>Instagram</span></a>
+      <a href="#" class="button"><span>YouTube</span></a>
+      <a href="#" class="button"><span>TikTok</span></a>
+      <a href="#" class="button"><span>WhatsApp</span></a>
+    </div>
+    <p class="coming-soon">⚡ More platforms & edits coming soon!</p>
+  </div>
+</body>
+</html>
